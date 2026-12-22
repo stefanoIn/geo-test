@@ -66,8 +66,8 @@ def build_model(config: dict) -> nn.Module:
             in_channels=in_channels,
             num_classes=num_classes,
             modalities=modalities,
-            encoder_name=mc.get("encoder_name", "resnet50"),
-            encoder_weights=mc.get("encoder_weights", None)
+            encoder_name=mc.get("encoder_name", "resnet50"),   # if nothing was passed then the resnet18 was being selected
+            encoder_weights=mc.get("encoder_weights", None),
         )
 
     # ----------------------------------------

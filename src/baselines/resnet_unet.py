@@ -12,8 +12,8 @@ class ResNetUNet(nn.Module):
         in_channels: int,
         num_classes: int,
         modalities: tuple[str, ...],
+        encoder_name: str,
         encoder_weights: str | None = None, 
-        encoder_name: str = "resnet18",
     ):
         super().__init__()
 
