@@ -12,7 +12,8 @@ class ResNetUNet(nn.Module):
         in_channels: int,
         num_classes: int,
         modalities: tuple[str, ...],
-        encoder_name: str = "resnet50",
+        encoder_weights: str | None = None, 
+        encoder_name: str = "resnet18",
     ):
         super().__init__()
 
@@ -21,7 +22,7 @@ class ResNetUNet(nn.Module):
 
         self.network = smp.Unet(
             encoder_name=encoder_name,
-            encoder_weights=None,
+            encoder_weights=encoder_weights,
             encoder_depth=5,
             decoder_channels=(256, 128, 64, 32, 16),
             in_channels=in_channels,

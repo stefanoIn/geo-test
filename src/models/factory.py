@@ -67,6 +67,7 @@ def build_model(config: dict) -> nn.Module:
             num_classes=num_classes,
             modalities=modalities,
             encoder_name=mc.get("encoder_name", "resnet50"),
+            encoder_weights=mc.get("encoder_weights", None)
         )
 
     # ----------------------------------------
