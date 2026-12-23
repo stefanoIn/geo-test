@@ -1,0 +1,192 @@
+{
+  "experiment": {
+    "name": "resnet18_unet_imagenet_s1s2_cosine_lr0.005_e50_warmup5_seed42",
+    "seed": 42
+  },
+  "model": "resnet_unet",
+  "modalities": [
+    "sar",
+    "optical"
+  ],
+  "training": {
+    "epochs_requested": 50,
+    "epochs_completed": 50,
+    "validate_every": 1,
+    "last_train_loss": 0.07955339093126801,
+    "minimum_train_loss": 0.06882360388994997,
+    "history_path": "metrics/history.json"
+  },
+  "best_validation_observed": {
+    "miou": {
+      "epoch": 48,
+      "value": 0.8921601332802906
+    },
+    "iou_per_class": [
+      {
+        "epoch": 47,
+        "value": 0.9748611209522556
+      },
+      {
+        "epoch": 48,
+        "value": 0.8096986925645622
+      }
+    ],
+    "water_iou": {
+      "epoch": 48,
+      "value": 0.8096986925645622
+    }
+  },
+  "best_checkpoint": {
+    "path": "checkpoints/best.pt",
+    "sha256": "0b05a66fbe088335201a1991d65fadf661bbaf1f13ca929908e360b5bc02125b",
+    "epoch": 48,
+    "selection_split": "val",
+    "selection_metric": "miou",
+    "selection_class": null,
+    "selection_value": 0.8921601332802906,
+    "train_loss": 0.07133441230857192,
+    "validation": {
+      "num_classes": 2,
+      "class_names": [
+        "non_water",
+        "water"
+      ],
+      "total_pixels": 23330816,
+      "valid_pixels": 20294725,
+      "ignored_pixels": 3036091,
+      "correct_pixels": 19829872,
+      "incorrect_pixels": 464853,
+      "pixel_accuracy": 0.9770948854936443,
+      "miou": 0.8921601332802906,
+      "macro_f1": 0.9409956761846591,
+      "iou_per_class": [
+        0.9746215739960191,
+        0.8096986925645622
+      ],
+      "precision_per_class": [
+        0.9856591920125183,
+        0.9060387066510794
+      ],
+      "recall_per_class": [
+        0.9886407134692575,
+        0.8839218718227748
+      ],
+      "f1_per_class": [
+        0.9871477014440682,
+        0.89484365092525
+      ],
+      "support_per_class": [
+        18057120,
+        2237605
+      ],
+      "predicted_per_class": [
+        18111741,
+        2182984
+      ],
+      "tp_per_class": [
+        17852004,
+        1977868
+      ],
+      "fp_per_class": [
+        259737,
+        205116
+      ],
+      "fn_per_class": [
+        205116,
+        259737
+      ],
+      "tn_per_class": [
+        1977868,
+        17852004
+      ],
+      "per_class": [
+        {
+          "class_id": 0,
+          "class_name": "non_water",
+          "tp": 17852004,
+          "fp": 259737,
+          "fn": 205116,
+          "tn": 1977868,
+          "support": 18057120,
+          "predicted": 18111741,
+          "iou": 0.9746215739960191,
+          "precision": 0.9856591920125183,
+          "recall": 0.9886407134692575,
+          "f1": 0.9871477014440682
+        },
+        {
+          "class_id": 1,
+          "class_name": "water",
+          "tp": 1977868,
+          "fp": 205116,
+          "fn": 259737,
+          "tn": 17852004,
+          "support": 2237605,
+          "predicted": 2182984,
+          "iou": 0.8096986925645622,
+          "precision": 0.9060387066510794,
+          "recall": 0.8839218718227748,
+          "f1": 0.89484365092525
+        }
+      ],
+      "confusion_matrix": [
+        [
+          17852004,
+          205116
+        ],
+        [
+          259737,
+          1977868
+        ]
+      ],
+      "binary_counts": {
+        "positive_class": 1,
+        "negative_class": 0,
+        "tp": 1977868,
+        "fp": 205116,
+        "fn": 259737,
+        "tn": 17852004
+      },
+      "loss": 0.06500569748677154,
+      "aw_pw_fw": {
+        "protocol": "sen1floods11_exclude_all_ignore_v1; per-chip epsilon=1e-7; valid empty union scores 1; other water ignored; all-ignore chips excluded",
+        "summary": {
+          "AW": {
+            "evaluated_chips": 86,
+            "excluded_chips": 3,
+            "mean_chip_iou": 0.584907037902767,
+            "total_iou": 0.8096986925645622,
+            "tp": 1977868,
+            "fp": 205116,
+            "fn": 259737,
+            "tn": 17852004
+          },
+          "PW": {
+            "evaluated_chips": 56,
+            "excluded_chips": 33,
+            "mean_chip_iou": 0.5537690062733324,
+            "total_iou": 0.7951605285212273,
+            "tp": 604388,
+            "fp": 149028,
+            "fn": 6667,
+            "tn": 11314008
+          },
+          "FW": {
+            "evaluated_chips": 86,
+            "excluded_chips": 3,
+            "mean_chip_iou": 0.5375217271461292,
+            "total_iou": 0.7498528661884863,
+            "tp": 1373480,
+            "fp": 205116,
+            "fn": 253070,
+            "tn": 17852004
+          }
+        }
+      },
+      "num_samples": 89,
+      "evaluated_samples": 86,
+      "excluded_all_ignore_samples": 3
+    }
+  },
+  "evaluation_of_best_checkpoint": {}
+}

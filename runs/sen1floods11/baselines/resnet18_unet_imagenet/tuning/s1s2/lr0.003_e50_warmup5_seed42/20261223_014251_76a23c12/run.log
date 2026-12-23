@@ -1,0 +1,227 @@
+Configuration: configs\resnet_unet\resnet18_imagenet_tuning\s1s2_lr0.003.yaml | Run: runs\sen1floods11\baselines\resnet18_unet_imagenet\tuning\s1s2\lr0.003_e50_warmup5_seed42\20261223_014251_76a23c12
+experiment:
+  name: resnet18_unet_imagenet_s1s2_cosine_lr0.003_e50_warmup5_seed42
+  seed: 42
+dataset:
+  name: sen1floods11
+  modalities:
+  - sar
+  - optical
+  train_csv: data/sen1floods11/splits/all_hand_labels/flood_train_data.csv
+  val_csv: data/sen1floods11/splits/all_hand_labels/flood_valid_data.csv
+model:
+  name: resnet_unet
+  encoder_name: resnet18
+  encoder_weights: imagenet
+  in_channels: 15
+head:
+  num_classes: 2
+preprocessing:
+  normalization:
+    method: zscore
+    statistics: training_dataset
+    use_8_bit: false
+  band_indices:
+    sar:
+    - 0
+    - 1
+    optical:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  crop_size: 120
+training:
+  epochs: 50
+  batch_size: 8
+  num_workers: 0
+  validate_every: 1
+  loss:
+    name: cross_entropy
+    ignore_index: 255
+    class_weights: null
+  optimizer:
+    name: adamw
+    learning_rate: 0.003
+    weight_decay: 0.01
+  scheduler:
+    name: cosine_annealing
+    warmup_epochs: 5
+    warmup_start_factor: 0.1
+    eta_min: 0.0
+evaluation:
+  aw_pw_fw: true
+  batch_size: 1
+  tile_size: 120
+  stride: 80
+  tile_batch_size: 8
+  class_names:
+  - non_water
+  - water
+  return_per_sample: true
+  sample_id_key: chip_id
+  checkpoint_metric: miou
+  save_predictions: false
+output:
+  directory: runs/sen1floods11/baselines/resnet18_unet_imagenet/tuning/s1s2/lr0.003_e50_warmup5_seed42
+Configuration checks passed.
+[Build] preprocessing
+Loading cached statistics for sar: data\statistics\sen1floods11\57be4dc440bf\sar_0321578226838c8d.json
+Loading cached statistics for optical: data\statistics\sen1floods11\57be4dc440bf\optical_b2316b09fcd43301.json
+[Build] datasets and DataLoaders
+Training chips: 251 retained; 1 entirely ignored excluded. Crops require at least one valid pixel (water-free crops retained).
+[Build] model
+[Build] loss
+[Build] optimizer
+[Build] scheduler
+
+Experiment setup (verified runtime objects)
+Experiment: resnet18_unet_imagenet_s1s2_cosine_lr0.003_e50_warmup5_seed42
+Model: resnet_unet | Class: ResNetUNet
+Initialization: pretrained_encoder_random_decoder
+Model parameters: 14,365,986 total, 14,365,986 trainable
+Pretrained checkpoint: None
+Native input: None
+Input mapping: None
+Configured modalities: ['sar', 'optical']
+Device: cuda | GPU: NVIDIA GeForce RTX 3070
+Seed: 42 | Streams: {'model': 42, 'shuffle': 43, 'crops': 44, 'train_loader': 45, 'val_loader': 46, 'test_loader': 47, 'bolivia_loader': 48}
+Normalization: zscore | Bands: {'sar': [0, 1], 'optical': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+Component network: segmentation_models_pytorch.decoders.unet.model.Unet | 14,365,986 total, 14,365,986 trainable
+Data [train]: data/sen1floods11/splits/all_hand_labels/flood_train_data.csv | 251 samples | inputs=['sar', 'optical'] | batch=8 | workers=0 | crop=120
+Data [val]: data/sen1floods11/splits/all_hand_labels/flood_valid_data.csv | 89 samples | inputs=['sar', 'optical'] | batch=1 | workers=0 | crop=None
+Loss: CrossEntropyLoss | reduction=mean | weights=None | ignore_index=255
+Optimizer [0]: AdamW | LR=0.00030000000000000003 | weight_decay=0.01 | betas=(0.9, 0.999)
+Scheduler: {'class': 'torch.optim.lr_scheduler.SequentialLR', 'state': {'_milestones': [160], 'last_epoch': 0, '_last_lr': [0.00030000000000000003], '_schedulers': [{'start_factor': 0.1, 'end_factor': 1.0, 'total_iters': 160, 'base_lrs': [0.003], 'last_epoch': 0, '_step_count': 1, '_is_initial': False, '_get_lr_called_within_step': False, '_last_lr': [0.00030000000000000003]}, {'T_max': 1440, 'eta_min': 0.0, 'base_lrs': [0.003], 'last_epoch': -1, '_step_count': 1, '_is_initial': False, '_get_lr_called_within_step': False, '_last_lr': [0.00030000000000000003]}]}, 'last_epoch': 0}
+Epochs: 50 | Validate every: 1
+Evaluation: tile=120 | stride=80 | tile_batch=8
+Checkpoint selection: validation miou
+Sanity checks: {'optimizer_matches_trainable_parameters': True, 'has_trainable_parameters': True, 'baseline_all_parameters_trainable': True}
+Output: runs\sen1floods11\baselines\resnet18_unet_imagenet\tuning\s1s2\lr0.003_e50_warmup5_seed42\20261223_014251_76a23c12
+
+Device: cuda | Run: runs\sen1floods11\baselines\resnet18_unet_imagenet\tuning\s1s2\lr0.003_e50_warmup5_seed42\20261223_014251_76a23c12 | Validate every 1 epochs
+Crop debug log (epochs 1-50): runs\sen1floods11\baselines\resnet18_unet_imagenet\tuning\s1s2\lr0.003_e50_warmup5_seed42\20261223_014251_76a23c12\debug\training_crops.jsonl
+
+First valid training batch:
+{
+  "inputs": {
+    "sar": {
+      "shape": [
+        8,
+        2,
+        120,
+        120
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "all_finite": true,
+      "min": -8.893754005432129,
+      "max": 4.212880611419678
+    },
+    "optical": {
+      "shape": [
+        8,
+        13,
+        120,
+        120
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "all_finite": true,
+      "min": -2.6624984741210938,
+      "max": 4.380815029144287
+    }
+  },
+  "target": {
+    "shape": [
+      8,
+      120,
+      120
+    ],
+    "dtype": "torch.int64",
+    "valid_pixels": 97643,
+    "ignored_pixels": 17557,
+    "valid_label_counts": {
+      "0": 70982,
+      "1": 26661
+    }
+  },
+  "logits": {
+    "shape": [
+      8,
+      2,
+      120,
+      120
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "all_finite": true,
+    "min": -6.2187724113464355,
+    "max": 7.332339763641357
+  },
+  "sanity_checks": {
+    "finite_inputs": true,
+    "finite_logits": true,
+    "output_matches_target": true,
+    "valid_label_range": true
+  }
+}
+Epoch 001/50 | LR 3.00e-04 | Train loss 0.4772 | Val loss 0.2691 | mIoU 0.7291 | non_water IoU 0.9200 | water IoU 0.5382
+Epoch 002/50 | LR 8.40e-04 | Train loss 0.1896 | Val loss 0.1840 | mIoU 0.7684 | non_water IoU 0.9341 | water IoU 0.6027
+Epoch 003/50 | LR 1.38e-03 | Train loss 0.1540 | Val loss 0.1270 | mIoU 0.7865 | non_water IoU 0.9488 | water IoU 0.6242
+Epoch 004/50 | LR 1.92e-03 | Train loss 0.1435 | Val loss 0.1168 | mIoU 0.8258 | non_water IoU 0.9570 | water IoU 0.6946
+Epoch 005/50 | LR 2.46e-03 | Train loss 0.1461 | Val loss 0.1369 | mIoU 0.7550 | non_water IoU 0.9190 | water IoU 0.5910
+Epoch 006/50 | LR 3.00e-03 | Train loss 0.1535 | Val loss 0.1690 | mIoU 0.6527 | non_water IoU 0.9246 | water IoU 0.3807
+Epoch 007/50 | LR 3.00e-03 | Train loss 0.1670 | Val loss 7.8832 | mIoU 0.2719 | non_water IoU 0.3815 | water IoU 0.1622
+Epoch 008/50 | LR 2.99e-03 | Train loss 0.1499 | Val loss 0.1113 | mIoU 0.8403 | non_water IoU 0.9610 | water IoU 0.7196
+Epoch 009/50 | LR 2.97e-03 | Train loss 0.1462 | Val loss 0.1103 | mIoU 0.8032 | non_water IoU 0.9559 | water IoU 0.6506
+Epoch 010/50 | LR 2.94e-03 | Train loss 0.1015 | Val loss 0.0819 | mIoU 0.8600 | non_water IoU 0.9679 | water IoU 0.7522
+Epoch 011/50 | LR 2.91e-03 | Train loss 0.1382 | Val loss 0.0879 | mIoU 0.8654 | non_water IoU 0.9669 | water IoU 0.7639
+Epoch 012/50 | LR 2.87e-03 | Train loss 0.1480 | Val loss 0.0918 | mIoU 0.8452 | non_water IoU 0.9652 | water IoU 0.7252
+Epoch 013/50 | LR 2.82e-03 | Train loss 0.1500 | Val loss 0.1030 | mIoU 0.8409 | non_water IoU 0.9643 | water IoU 0.7174
+Epoch 014/50 | LR 2.77e-03 | Train loss 0.1418 | Val loss 0.0873 | mIoU 0.8405 | non_water IoU 0.9649 | water IoU 0.7161
+Epoch 015/50 | LR 2.71e-03 | Train loss 0.1184 | Val loss 0.0930 | mIoU 0.8464 | non_water IoU 0.9595 | water IoU 0.7333
+Epoch 016/50 | LR 2.65e-03 | Train loss 0.1299 | Val loss 0.0841 | mIoU 0.8721 | non_water IoU 0.9700 | water IoU 0.7742
+Epoch 017/50 | LR 2.58e-03 | Train loss 0.1020 | Val loss 0.0739 | mIoU 0.8693 | non_water IoU 0.9704 | water IoU 0.7683
+Epoch 018/50 | LR 2.50e-03 | Train loss 0.1074 | Val loss 0.0759 | mIoU 0.8677 | non_water IoU 0.9695 | water IoU 0.7659
+Epoch 019/50 | LR 2.42e-03 | Train loss 0.1187 | Val loss 0.0899 | mIoU 0.8428 | non_water IoU 0.9628 | water IoU 0.7229
+Epoch 020/50 | LR 2.34e-03 | Train loss 0.1191 | Val loss 0.0859 | mIoU 0.8581 | non_water IoU 0.9672 | water IoU 0.7490
+Epoch 021/50 | LR 2.25e-03 | Train loss 0.1111 | Val loss 0.0830 | mIoU 0.8721 | non_water IoU 0.9695 | water IoU 0.7747
+Epoch 022/50 | LR 2.16e-03 | Train loss 0.0958 | Val loss 0.0785 | mIoU 0.8661 | non_water IoU 0.9677 | water IoU 0.7645
+Epoch 023/50 | LR 2.06e-03 | Train loss 0.0860 | Val loss 0.0712 | mIoU 0.8762 | non_water IoU 0.9714 | water IoU 0.7809
+Epoch 024/50 | LR 1.96e-03 | Train loss 0.1089 | Val loss 0.0770 | mIoU 0.8802 | non_water IoU 0.9717 | water IoU 0.7888
+Epoch 025/50 | LR 1.86e-03 | Train loss 0.1277 | Val loss 0.0810 | mIoU 0.8653 | non_water IoU 0.9694 | water IoU 0.7612
+Epoch 026/50 | LR 1.76e-03 | Train loss 0.0976 | Val loss 0.0737 | mIoU 0.8737 | non_water IoU 0.9707 | water IoU 0.7767
+Epoch 027/50 | LR 1.66e-03 | Train loss 0.0872 | Val loss 0.0721 | mIoU 0.8795 | non_water IoU 0.9721 | water IoU 0.7870
+Epoch 028/50 | LR 1.55e-03 | Train loss 0.1013 | Val loss 0.0795 | mIoU 0.8748 | non_water IoU 0.9715 | water IoU 0.7781
+Epoch 029/50 | LR 1.45e-03 | Train loss 0.0969 | Val loss 0.0745 | mIoU 0.8685 | non_water IoU 0.9699 | water IoU 0.7671
+Epoch 030/50 | LR 1.34e-03 | Train loss 0.0911 | Val loss 0.0865 | mIoU 0.8306 | non_water IoU 0.9630 | water IoU 0.6982
+Epoch 031/50 | LR 1.24e-03 | Train loss 0.0948 | Val loss 0.0747 | mIoU 0.8656 | non_water IoU 0.9696 | water IoU 0.7616
+Epoch 032/50 | LR 1.14e-03 | Train loss 0.0800 | Val loss 0.0702 | mIoU 0.8672 | non_water IoU 0.9702 | water IoU 0.7642
+Epoch 033/50 | LR 1.04e-03 | Train loss 0.0806 | Val loss 0.0734 | mIoU 0.8517 | non_water IoU 0.9673 | water IoU 0.7361
+Epoch 034/50 | LR 9.38e-04 | Train loss 0.0892 | Val loss 0.0685 | mIoU 0.8790 | non_water IoU 0.9726 | water IoU 0.7854
+Epoch 035/50 | LR 8.42e-04 | Train loss 0.1022 | Val loss 0.0939 | mIoU 0.8544 | non_water IoU 0.9618 | water IoU 0.7469
+Epoch 036/50 | LR 7.50e-04 | Train loss 0.1123 | Val loss 0.0788 | mIoU 0.8672 | non_water IoU 0.9702 | water IoU 0.7642
+Epoch 037/50 | LR 6.61e-04 | Train loss 0.0838 | Val loss 0.0730 | mIoU 0.8656 | non_water IoU 0.9696 | water IoU 0.7617
+Epoch 038/50 | LR 5.77e-04 | Train loss 0.1034 | Val loss 0.0712 | mIoU 0.8762 | non_water IoU 0.9723 | water IoU 0.7802
+Epoch 039/50 | LR 4.96e-04 | Train loss 0.0888 | Val loss 0.0708 | mIoU 0.8665 | non_water IoU 0.9699 | water IoU 0.7632
+Epoch 040/50 | LR 4.21e-04 | Train loss 0.0853 | Val loss 0.0701 | mIoU 0.8745 | non_water IoU 0.9715 | water IoU 0.7774
+Epoch 041/50 | LR 3.51e-04 | Train loss 0.0850 | Val loss 0.0686 | mIoU 0.8729 | non_water IoU 0.9712 | water IoU 0.7746
+Epoch 042/50 | LR 2.86e-04 | Train loss 0.0848 | Val loss 0.0666 | mIoU 0.8859 | non_water IoU 0.9737 | water IoU 0.7981
+Epoch 043/50 | LR 2.28e-04 | Train loss 0.0838 | Val loss 0.0720 | mIoU 0.8537 | non_water IoU 0.9676 | water IoU 0.7398
+Epoch 044/50 | LR 1.76e-04 | Train loss 0.0749 | Val loss 0.0684 | mIoU 0.8668 | non_water IoU 0.9702 | water IoU 0.7634
+Epoch 045/50 | LR 1.30e-04 | Train loss 0.0695 | Val loss 0.0659 | mIoU 0.8881 | non_water IoU 0.9741 | water IoU 0.8022
+Epoch 046/50 | LR 9.05e-05 | Train loss 0.0748 | Val loss 0.0669 | mIoU 0.8741 | non_water IoU 0.9718 | water IoU 0.7764
+Epoch 047/50 | LR 5.81e-05 | Train loss 0.0808 | Val loss 0.0650 | mIoU 0.8873 | non_water IoU 0.9741 | water IoU 0.8005
+Epoch 048/50 | LR 3.28e-05 | Train loss 0.0802 | Val loss 0.0654 | mIoU 0.8929 | non_water IoU 0.9749 | water IoU 0.8108
+Epoch 049/50 | LR 1.46e-05 | Train loss 0.0925 | Val loss 0.0654 | mIoU 0.8818 | non_water IoU 0.9731 | water IoU 0.7905
+Epoch 050/50 | LR 3.65e-06 | Train loss 0.0808 | Val loss 0.0673 | mIoU 0.8735 | non_water IoU 0.9716 | water IoU 0.7754

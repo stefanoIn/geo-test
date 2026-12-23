@@ -353,3 +353,7 @@ Related projects and resources:
 - [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11)
 
 For upstream code attribution, retained licence texts and outstanding provenance considerations, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## ImageNet-pretrained ResNet-18 LR selection
+
+See [the separate tuning configurations and commands](configs/resnet_unet/resnet18_imagenet_tuning/README.md). These preserve the earlier scratch baseline experiments and select the learning rate using validation mIoU only.

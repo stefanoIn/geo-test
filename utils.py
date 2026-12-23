@@ -805,7 +805,12 @@ def report_runtime_setup(run_dir, config, normalizer, loaders, model, criterion,
         "model": {
             **parameters(model),
             "name": config["model"]["name"],
-            "initialization": "random" if baseline else "pretrained",
+            "initialization": (
+                "pretrained_encoder_random_decoder"
+                if baseline and config["model"].get("encoder_weights")
+                else "random" if baseline else "pretrained"
+            ),
+            "encoder_weights": config["model"].get("encoder_weights"),
             "encoder": parameters(encoder),
             "backbone_class": kind(backbone),
             "adapter": ({**parameters(adapter), "structure": str(adapter)}

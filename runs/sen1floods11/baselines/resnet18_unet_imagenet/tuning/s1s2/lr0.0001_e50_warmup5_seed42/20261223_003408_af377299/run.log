@@ -1,0 +1,233 @@
+Configuration: configs\resnet_unet\resnet18_imagenet_tuning\s1s2_lr0.0001.yaml | Run: runs\sen1floods11\baselines\resnet18_unet_imagenet\tuning\s1s2\lr0.0001_e50_warmup5_seed42\20261223_003408_af377299
+experiment:
+  name: resnet18_unet_imagenet_s1s2_cosine_lr0.0001_e50_warmup5_seed42
+  seed: 42
+dataset:
+  name: sen1floods11
+  modalities:
+  - sar
+  - optical
+  train_csv: data/sen1floods11/splits/all_hand_labels/flood_train_data.csv
+  val_csv: data/sen1floods11/splits/all_hand_labels/flood_valid_data.csv
+model:
+  name: resnet_unet
+  encoder_name: resnet18
+  encoder_weights: imagenet
+  in_channels: 15
+head:
+  num_classes: 2
+preprocessing:
+  normalization:
+    method: zscore
+    statistics: training_dataset
+    use_8_bit: false
+  band_indices:
+    sar:
+    - 0
+    - 1
+    optical:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+  crop_size: 120
+training:
+  epochs: 50
+  batch_size: 8
+  num_workers: 0
+  validate_every: 1
+  loss:
+    name: cross_entropy
+    ignore_index: 255
+    class_weights: null
+  optimizer:
+    name: adamw
+    learning_rate: 0.0001
+    weight_decay: 0.01
+  scheduler:
+    name: cosine_annealing
+    warmup_epochs: 5
+    warmup_start_factor: 0.1
+    eta_min: 0.0
+evaluation:
+  aw_pw_fw: true
+  batch_size: 1
+  tile_size: 120
+  stride: 80
+  tile_batch_size: 8
+  class_names:
+  - non_water
+  - water
+  return_per_sample: true
+  sample_id_key: chip_id
+  checkpoint_metric: miou
+  save_predictions: false
+output:
+  directory: runs/sen1floods11/baselines/resnet18_unet_imagenet/tuning/s1s2/lr0.0001_e50_warmup5_seed42
+Configuration checks passed.
+[Build] preprocessing
+Loading cached statistics for sar: data\statistics\sen1floods11\57be4dc440bf\sar_0321578226838c8d.json
+Loading cached statistics for optical: data\statistics\sen1floods11\57be4dc440bf\optical_b2316b09fcd43301.json
+[Build] datasets and DataLoaders
+Training chips: 251 retained; 1 entirely ignored excluded. Crops require at least one valid pixel (water-free crops retained).
+[Build] model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+config.json:   0%|                                                                                                                           | 0.00/156 [00:00<?, ?B/s]config.json: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 156/156 [00:00<00:00, 22.5kB/s]
+
+model.safetensors: reconstructing file:   0%|                                                                                             |  0.00B / 46.8MB            [Amodel.safetensors: downloading bytes:                                                                                                              |  0.00B            model.safetensors: downloading bytes:                                                                                                              | 16.4kB            model.safetensors: downloading bytes: █                                                                                                            |  469kB, 1.61kB/s  model.safetensors: downloading bytes: ███▏                                                                                                         | 1.35MB, 45.8kB/s  model.safetensors: downloading bytes: █████▏                                                                                                       | 2.22MB,  132kB/s  model.safetensors: downloading bytes: ███████▏                                                                                                     | 3.09MB,  215kB/s  model.safetensors: downloading bytes: █████████▏                                                                                                   | 3.96MB,  297kB/s  model.safetensors: downloading bytes: ███████████▏                                                                                                 | 4.81MB,  378kB/s  model.safetensors: downloading bytes: █████████████▎                                                                                               | 5.70MB,  456kB/s  model.safetensors: downloading bytes: ███████████████▎                                                                                             | 6.56MB,  536kB/s  model.safetensors: downloading bytes: █████████████████▎                                                                                           | 7.43MB,  614kB/s  model.safetensors: downloading bytes: ███████████████████▎                                                                                         | 8.30MB,  691kB/s  model.safetensors: downloading bytes: █████████████████████▍                                                                                       | 9.19MB,  767kB/s  model.safetensors: downloading bytes: ███████████████████████▍                                                                                     | 10.1MB,  843kB/s  model.safetensors: downloading bytes: █████████████████████████▍                                                                                   | 10.9MB,  917kB/s  model.safetensors: downloading bytes: ███████████████████████████▍                                                                                 | 11.8MB,  990kB/s  model.safetensors: downloading bytes: █████████████████████████████▌                                                                               | 12.7MB, 1.06MB/s  model.safetensors: downloading bytes: ███████████████████████████████▌                                                                             | 13.5MB, 1.14MB/s  model.safetensors: downloading bytes: █████████████████████████████████▌                                                                           | 14.4MB, 1.21MB/s  model.safetensors: downloading bytes: ███████████████████████████████████▌                                                                         | 15.3MB, 1.27MB/s  model.safetensors: downloading bytes: █████████████████████████████████████▋                                                                       | 16.2MB, 1.34MB/s  model.safetensors: downloading bytes: ███████████████████████████████████████▋                                                                     | 17.0MB, 1.41MB/s  model.safetensors: downloading bytes: █████████████████████████████████████████▊                                                                   | 18.0MB, 1.48MB/s  model.safetensors: downloading bytes: ███████████████████████████████████████████▊                                                                 | 18.8MB, 1.55MB/s  model.safetensors: downloading bytes: █████████████████████████████████████████████▉                                                               | 19.7MB, 1.62MB/s  model.safetensors: downloading bytes: ███████████████████████████████████████████████▉                                                             | 20.6MB, 1.68MB/s  model.safetensors: downloading bytes: █████████████████████████████████████████████████▉                                                           | 21.4MB, 1.74MB/s  model.safetensors: downloading bytes: ███████████████████████████████████████████████████▉                                                         | 22.3MB, 1.81MB/s  model.safetensors: downloading bytes: █████████████████████████████████████████████████████▉                                                       | 23.2MB, 1.87MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████                                                     | 24.1MB, 1.93MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████                                                   | 24.9MB, 1.99MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████                                                 | 25.8MB, 2.05MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████▏                                              | 26.7MB, 2.11MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████▏                                            | 27.6MB, 2.17MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████▎                                          | 28.5MB, 2.23MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████▎                                        | 29.4MB, 2.29MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████████▍                                      | 30.2MB, 2.35MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████▍                                    | 31.1MB, 2.40MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████████████▍                                  | 32.0MB, 2.46MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████▍                                | 32.8MB, 2.51MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████████████████▌                              | 33.7MB, 2.57MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████████▌                            | 34.6MB, 2.62MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████████████████████▌                          | 35.4MB, 2.68MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████████████▌                        | 36.3MB, 2.73MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████████████████████████▌                      | 37.2MB, 2.78MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████████████████▌                    | 38.1MB, 2.83MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████████████████████████████▋                  | 38.9MB, 2.88MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████████████████████▋                | 39.8MB, 2.93MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████████████████████████████████▋              | 40.7MB, 2.98MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████████████████████████▋            | 41.5MB, 3.03MB/s  model.safetensors: downloading bytes: ██████████████████████████████████████████████████████████████████████████████████████████████████▊          | 42.4MB, 3.08MB/s  model.safetensors: downloading bytes: ████████████████████████████████████████████████████████████████████████████████████████████████████▊        | 43.3MB, 3.13MB/s  
+model.safetensors: reconstructing file: 100%|█████████████████████████████████████████████████████████████████████████████████████████████| 46.8MB / 46.8MB            [Amodel.safetensors: downloading bytes: █████████████████████████████████████████████████████████████████████████████████████████████████████████████| 43.4MB, 3.17MB/s  model.safetensors: downloading bytes: █████████████████████████████████████████████████████████████████████████████████████████████████████████████| 43.4MB, 3.17MB/s  
+model.safetensors: reconstructing file: 100%|█████████████████████████████████████████████████████████████████████████████████████████████| 46.8MB / 46.8MB, 4.07MB/s  
+[Build] loss
+[Build] optimizer
+[Build] scheduler
+
+Experiment setup (verified runtime objects)
+Experiment: resnet18_unet_imagenet_s1s2_cosine_lr0.0001_e50_warmup5_seed42
+Model: resnet_unet | Class: ResNetUNet
+Initialization: pretrained_encoder_random_decoder
+Model parameters: 14,365,986 total, 14,365,986 trainable
+Pretrained checkpoint: None
+Native input: None
+Input mapping: None
+Configured modalities: ['sar', 'optical']
+Device: cuda | GPU: NVIDIA GeForce RTX 3070
+Seed: 42 | Streams: {'model': 42, 'shuffle': 43, 'crops': 44, 'train_loader': 45, 'val_loader': 46, 'test_loader': 47, 'bolivia_loader': 48}
+Normalization: zscore | Bands: {'sar': [0, 1], 'optical': [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]}
+Component network: segmentation_models_pytorch.decoders.unet.model.Unet | 14,365,986 total, 14,365,986 trainable
+Data [train]: data/sen1floods11/splits/all_hand_labels/flood_train_data.csv | 251 samples | inputs=['sar', 'optical'] | batch=8 | workers=0 | crop=120
+Data [val]: data/sen1floods11/splits/all_hand_labels/flood_valid_data.csv | 89 samples | inputs=['sar', 'optical'] | batch=1 | workers=0 | crop=None
+Loss: CrossEntropyLoss | reduction=mean | weights=None | ignore_index=255
+Optimizer [0]: AdamW | LR=1e-05 | weight_decay=0.01 | betas=(0.9, 0.999)
+Scheduler: {'class': 'torch.optim.lr_scheduler.SequentialLR', 'state': {'_milestones': [160], 'last_epoch': 0, '_last_lr': [1e-05], '_schedulers': [{'start_factor': 0.1, 'end_factor': 1.0, 'total_iters': 160, 'base_lrs': [0.0001], 'last_epoch': 0, '_step_count': 1, '_is_initial': False, '_get_lr_called_within_step': False, '_last_lr': [1e-05]}, {'T_max': 1440, 'eta_min': 0.0, 'base_lrs': [0.0001], 'last_epoch': -1, '_step_count': 1, '_is_initial': False, '_get_lr_called_within_step': False, '_last_lr': [1e-05]}]}, 'last_epoch': 0}
+Epochs: 50 | Validate every: 1
+Evaluation: tile=120 | stride=80 | tile_batch=8
+Checkpoint selection: validation miou
+Sanity checks: {'optimizer_matches_trainable_parameters': True, 'has_trainable_parameters': True, 'baseline_all_parameters_trainable': True}
+Output: runs\sen1floods11\baselines\resnet18_unet_imagenet\tuning\s1s2\lr0.0001_e50_warmup5_seed42\20261223_003408_af377299
+
+Device: cuda | Run: runs\sen1floods11\baselines\resnet18_unet_imagenet\tuning\s1s2\lr0.0001_e50_warmup5_seed42\20261223_003408_af377299 | Validate every 1 epochs
+Crop debug log (epochs 1-50): runs\sen1floods11\baselines\resnet18_unet_imagenet\tuning\s1s2\lr0.0001_e50_warmup5_seed42\20261223_003408_af377299\debug\training_crops.jsonl
+
+First valid training batch:
+{
+  "inputs": {
+    "sar": {
+      "shape": [
+        8,
+        2,
+        120,
+        120
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "all_finite": true,
+      "min": -8.893754005432129,
+      "max": 4.212880611419678
+    },
+    "optical": {
+      "shape": [
+        8,
+        13,
+        120,
+        120
+      ],
+      "dtype": "torch.float32",
+      "device": "cuda:0",
+      "all_finite": true,
+      "min": -2.6624984741210938,
+      "max": 4.380815029144287
+    }
+  },
+  "target": {
+    "shape": [
+      8,
+      120,
+      120
+    ],
+    "dtype": "torch.int64",
+    "valid_pixels": 97643,
+    "ignored_pixels": 17557,
+    "valid_label_counts": {
+      "0": 70982,
+      "1": 26661
+    }
+  },
+  "logits": {
+    "shape": [
+      8,
+      2,
+      120,
+      120
+    ],
+    "dtype": "torch.float32",
+    "device": "cuda:0",
+    "all_finite": true,
+    "min": -6.2187724113464355,
+    "max": 7.332339763641357
+  },
+  "sanity_checks": {
+    "finite_inputs": true,
+    "finite_logits": true,
+    "output_matches_target": true,
+    "valid_label_range": true
+  }
+}
+Epoch 001/50 | LR 1.00e-05 | Train loss 0.9070 | Val loss 0.8638 | mIoU 0.3541 | non_water IoU 0.5325 | water IoU 0.1757
+Epoch 002/50 | LR 2.80e-05 | Train loss 0.7532 | Val loss 0.7220 | mIoU 0.4629 | non_water IoU 0.6729 | water IoU 0.2530
+Epoch 003/50 | LR 4.60e-05 | Train loss 0.5733 | Val loss 0.4658 | mIoU 0.6047 | non_water IoU 0.8354 | water IoU 0.3739
+Epoch 004/50 | LR 6.40e-05 | Train loss 0.4549 | Val loss 0.3215 | mIoU 0.7260 | non_water IoU 0.9222 | water IoU 0.5298
+Epoch 005/50 | LR 8.20e-05 | Train loss 0.3754 | Val loss 0.2896 | mIoU 0.7377 | non_water IoU 0.9196 | water IoU 0.5557
+Epoch 006/50 | LR 1.00e-04 | Train loss 0.2959 | Val loss 0.2086 | mIoU 0.8200 | non_water IoU 0.9539 | water IoU 0.6860
+Epoch 007/50 | LR 9.99e-05 | Train loss 0.2582 | Val loss 0.1687 | mIoU 0.8303 | non_water IoU 0.9596 | water IoU 0.7010
+Epoch 008/50 | LR 9.95e-05 | Train loss 0.2178 | Val loss 0.1605 | mIoU 0.8367 | non_water IoU 0.9623 | water IoU 0.7112
+Epoch 009/50 | LR 9.89e-05 | Train loss 0.2304 | Val loss 0.1469 | mIoU 0.8369 | non_water IoU 0.9613 | water IoU 0.7126
+Epoch 010/50 | LR 9.81e-05 | Train loss 0.1693 | Val loss 0.1352 | mIoU 0.8519 | non_water IoU 0.9646 | water IoU 0.7391
+Epoch 011/50 | LR 9.70e-05 | Train loss 0.1853 | Val loss 0.1220 | mIoU 0.8222 | non_water IoU 0.9608 | water IoU 0.6835
+Epoch 012/50 | LR 9.57e-05 | Train loss 0.1808 | Val loss 0.1204 | mIoU 0.8394 | non_water IoU 0.9635 | water IoU 0.7152
+Epoch 013/50 | LR 9.41e-05 | Train loss 0.1467 | Val loss 0.1127 | mIoU 0.8399 | non_water IoU 0.9644 | water IoU 0.7154
+Epoch 014/50 | LR 9.24e-05 | Train loss 0.1573 | Val loss 0.1148 | mIoU 0.8427 | non_water IoU 0.9639 | water IoU 0.7215
+Epoch 015/50 | LR 9.05e-05 | Train loss 0.1437 | Val loss 0.1198 | mIoU 0.8597 | non_water IoU 0.9664 | water IoU 0.7530
+Epoch 016/50 | LR 8.83e-05 | Train loss 0.1387 | Val loss 0.1015 | mIoU 0.8583 | non_water IoU 0.9677 | water IoU 0.7488
+Epoch 017/50 | LR 8.60e-05 | Train loss 0.1270 | Val loss 0.1125 | mIoU 0.8566 | non_water IoU 0.9669 | water IoU 0.7462
+Epoch 018/50 | LR 8.35e-05 | Train loss 0.1273 | Val loss 0.1023 | mIoU 0.8568 | non_water IoU 0.9661 | water IoU 0.7476
+Epoch 019/50 | LR 8.08e-05 | Train loss 0.1494 | Val loss 0.0967 | mIoU 0.8658 | non_water IoU 0.9685 | water IoU 0.7631
+Epoch 020/50 | LR 7.80e-05 | Train loss 0.1289 | Val loss 0.0975 | mIoU 0.8587 | non_water IoU 0.9671 | water IoU 0.7503
+Epoch 021/50 | LR 7.50e-05 | Train loss 0.1145 | Val loss 0.0997 | mIoU 0.8602 | non_water IoU 0.9661 | water IoU 0.7544
+Epoch 022/50 | LR 7.19e-05 | Train loss 0.1059 | Val loss 0.0923 | mIoU 0.8462 | non_water IoU 0.9658 | water IoU 0.7266
+Epoch 023/50 | LR 6.87e-05 | Train loss 0.1009 | Val loss 0.0899 | mIoU 0.8670 | non_water IoU 0.9694 | water IoU 0.7647
+Epoch 024/50 | LR 6.55e-05 | Train loss 0.1159 | Val loss 0.0894 | mIoU 0.8628 | non_water IoU 0.9681 | water IoU 0.7575
+Epoch 025/50 | LR 6.21e-05 | Train loss 0.1378 | Val loss 0.0918 | mIoU 0.8553 | non_water IoU 0.9669 | water IoU 0.7437
+Epoch 026/50 | LR 5.87e-05 | Train loss 0.1128 | Val loss 0.0890 | mIoU 0.8763 | non_water IoU 0.9704 | water IoU 0.7822
+Epoch 027/50 | LR 5.52e-05 | Train loss 0.1045 | Val loss 0.0863 | mIoU 0.8720 | non_water IoU 0.9711 | water IoU 0.7730
+Epoch 028/50 | LR 5.17e-05 | Train loss 0.1045 | Val loss 0.0897 | mIoU 0.8803 | non_water IoU 0.9712 | water IoU 0.7893
+Epoch 029/50 | LR 4.83e-05 | Train loss 0.1000 | Val loss 0.0844 | mIoU 0.8749 | non_water IoU 0.9713 | water IoU 0.7785
+Epoch 030/50 | LR 4.48e-05 | Train loss 0.0961 | Val loss 0.0809 | mIoU 0.8780 | non_water IoU 0.9717 | water IoU 0.7842
+Epoch 031/50 | LR 4.13e-05 | Train loss 0.1059 | Val loss 0.0804 | mIoU 0.8812 | non_water IoU 0.9727 | water IoU 0.7898
+Epoch 032/50 | LR 3.79e-05 | Train loss 0.0938 | Val loss 0.0864 | mIoU 0.8760 | non_water IoU 0.9695 | water IoU 0.7824
+Epoch 033/50 | LR 3.45e-05 | Train loss 0.0998 | Val loss 0.0823 | mIoU 0.8647 | non_water IoU 0.9698 | water IoU 0.7597
+Epoch 034/50 | LR 3.13e-05 | Train loss 0.1061 | Val loss 0.0768 | mIoU 0.8825 | non_water IoU 0.9728 | water IoU 0.7923
+Epoch 035/50 | LR 2.81e-05 | Train loss 0.1189 | Val loss 0.0848 | mIoU 0.8614 | non_water IoU 0.9692 | water IoU 0.7536
+Epoch 036/50 | LR 2.50e-05 | Train loss 0.1121 | Val loss 0.0830 | mIoU 0.8721 | non_water IoU 0.9695 | water IoU 0.7746
+Epoch 037/50 | LR 2.20e-05 | Train loss 0.0987 | Val loss 0.0804 | mIoU 0.8769 | non_water IoU 0.9720 | water IoU 0.7818
+Epoch 038/50 | LR 1.92e-05 | Train loss 0.1210 | Val loss 0.0874 | mIoU 0.8739 | non_water IoU 0.9687 | water IoU 0.7791
+Epoch 039/50 | LR 1.65e-05 | Train loss 0.1040 | Val loss 0.0820 | mIoU 0.8792 | non_water IoU 0.9720 | water IoU 0.7864
+Epoch 040/50 | LR 1.40e-05 | Train loss 0.0959 | Val loss 0.0867 | mIoU 0.8768 | non_water IoU 0.9703 | water IoU 0.7833
+Epoch 041/50 | LR 1.17e-05 | Train loss 0.0962 | Val loss 0.0799 | mIoU 0.8756 | non_water IoU 0.9715 | water IoU 0.7796
+Epoch 042/50 | LR 9.55e-06 | Train loss 0.0941 | Val loss 0.0792 | mIoU 0.8779 | non_water IoU 0.9721 | water IoU 0.7836
+Epoch 043/50 | LR 7.60e-06 | Train loss 0.1020 | Val loss 0.0805 | mIoU 0.8767 | non_water IoU 0.9716 | water IoU 0.7818
+Epoch 044/50 | LR 5.85e-06 | Train loss 0.0969 | Val loss 0.0797 | mIoU 0.8771 | non_water IoU 0.9718 | water IoU 0.7824
+Epoch 045/50 | LR 4.32e-06 | Train loss 0.0907 | Val loss 0.0817 | mIoU 0.8802 | non_water IoU 0.9717 | water IoU 0.7887
+Epoch 046/50 | LR 3.02e-06 | Train loss 0.0928 | Val loss 0.0783 | mIoU 0.8763 | non_water IoU 0.9718 | water IoU 0.7808
+Epoch 047/50 | LR 1.94e-06 | Train loss 0.1045 | Val loss 0.0814 | mIoU 0.8803 | non_water IoU 0.9719 | water IoU 0.7888
+Epoch 048/50 | LR 1.09e-06 | Train loss 0.0983 | Val loss 0.0791 | mIoU 0.8797 | non_water IoU 0.9722 | water IoU 0.7871
+Epoch 049/50 | LR 4.87e-07 | Train loss 0.1130 | Val loss 0.0818 | mIoU 0.8797 | non_water IoU 0.9717 | water IoU 0.7876
+Epoch 050/50 | LR 1.22e-07 | Train loss 0.1025 | Val loss 0.0786 | mIoU 0.8740 | non_water IoU 0.9715 | water IoU 0.7765
